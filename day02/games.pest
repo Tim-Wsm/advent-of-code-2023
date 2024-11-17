@@ -1,0 +1,7 @@
+digits = { ('0'..'9')+}
+color = {"green" | "blue" | "red" }
+num_cubes = {digits ~ " " ~ color}
+hand = {(" " ~ num_cubes ~ ",")* ~ (" " ~ num_cubes)}
+hands = {(hand ~ ";")* ~ (hand)}
+game = {"Game " ~ digits ~  ":" ~ hands}
+games = {(game ~ NEWLINE)*}

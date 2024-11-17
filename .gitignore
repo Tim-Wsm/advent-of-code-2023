@@ -1,0 +1,4 @@
+*.metals/
+*target/
+*.txt
+*Cargo.lock

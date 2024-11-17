@@ -1,0 +1,86 @@
+#+title: Math Reasoning Day 24
+
+
+* Task 2
+
+** Definition "Moving Stone":
+
+We call a pair \((p,v) \in \mathbb{R}^3 \times \mathbb{R}^3\) a "moving" stone or a hailstone. We call \(p\) the position of the stone at the initial snapshot and  \(v\) the velocity of the stone.
+
+With \(t \in \mathbb{N}_0\) being the time in milliseconds from the initial snapshot, the rock is at position \(n * v + p\).
+
+
+** Definition "Hailstorm (Puzzle Input)":
+
+Let \(P\!I\) be the number of lines in the Puzzle Input.
+
+Let \((p_i, v_i)_{i \in P\!I\) with \(\forall i \in P\!I: (p_i, v_i) \in \mathbb{R}^3 \times\mathbb{R}^3 \) be a family of hailstones. For each \(i \in PI\) the hailstone \((p_i, v_i)\) corresponds to the hailstone defined in the i-th line of the puzzle input.
+
+We call this family of haistones "hailstorm" or "the puzzle input".
+
+
+** Definition of "hits":
+We say a moving stone \((p,v) \in \mathbb{R}^3 \times \mathbb{R}^3\) hits a hailstone \((q,w) \in \mathbb{R}^3 \times \mathbb{R}^3\) iff:
+
+\(\exists n \in \mathbb{N}_0: n*v + p = n*w +q\)
+
+
+** Proof
+
+Assume there is a "moving" stone \((p,v) \in \mathbb{R}^3 \times \mathbb{R}^3\) that hits each hailstone from the puzzle input.
+
+
+From the assumption we obtain that for each \(i \in P\!I\) there is an \(n_i \in \mathbb{N}_0\) such that
+
+(1) \(n_i * v + p = n_i * v_i + p_i\)
+
+holds.
+
+We instantiate (1) for i = 1, i = 2 and i = 3 (i.e. the first three hailstones from the puzzle input). We thus have:
+
+(2) \(n_1 * v + p = n_1 * v_1 + p_1\),
+(3) \(n_2 * v + p = n_2 * v_2 + p_2\), and
+(4) \(n_3 * v + p = n_3 * v_3 + p_3\)
+
+From (2) we obtain:
+
+(5) \(p = n_1 * v_1 + p_1 - n_1 * v \)
+
+
+By applying (5) to (3) we obtain.
+
+\(n_2 * v + n_1 * v_1 + p_1 - n_1 * v = n_2 * v_2 + p_2\) and thus
+
+(6) \(v = \frac{ n_2 * v_2 + p_2 - n_1 * v_1 - p_1}{n_2 - n_1} \)
+
+
+By applying (5) to (4) we obtain.
+
+\(n_3 * v + n_1 * v_1 + p_1 - n_1 * v = n_3 * v_3 + p_3\) and thus
+
+(7) \(v = \frac{ n_3 * v_3 + p_3 - n_1 * v_1 - p_1}{n_3 - n_1} \)
+
+
+Hence we can conclude from (6) and (7) that
+
+\(\frac{ n_2 * v_2 + p_2 - n_1 * v_1 - p_1}{n_2 - n_1} = \frac{ n_3 * v_3 + p_3 - n_1 * v_1 - p_1}{n_3 - n_1} \)
+and thus
+
+\(0  = \frac{ n_3 * v_3 + p_3 - n_1 * v_1 - p_1}{n_3 - n_1} - \frac{ n_2 * v_2 + p_2 - n_1 * v_1 - p_1}{n_2 - n_1} \)
+and thus
+
+\(0  = \frac{n_3 * v_3}{n_3 - n_1} + \frac{p_3}{n_3 - n_1} - \frac{n_1 * v_1}{n_3 - n_1} - \frac{p_1}{n_3 - n_1} - \frac{n_2 * v_2}{n_2 - n_1} - \frac{p_2}{n_2 - n_1} + \frac{n_1 * v_1}{n_2 - n_1} + \frac{p_1}{n_2 - n_1} \)
+and thus
+
+ \(0 = (\frac{n_1}{n_2 - n_1} - \frac{n_1}{n_3 - n_1}) * v_1 + (\frac{1}{n_2 - n_1} - \frac{1}{n_3 - n_1}) * p_1 - \frac{n_2}{n_2 - n_1} * v_2 - \frac{1}{n_2 - n_1}  * p_2 + \frac{n_3}{n_3 - n_1} * v_3 + \frac{1}{n_3 - n_1} * p_3 \)
+and thus
+
+\(0  = (n_3 * v_3 + p_3 - n_1 * v_1 - p_1) * (n_2 - n_1) - (n_2 * v_2 + p_2 - n_1 * v_1 - p_1) * (n_3 - n_1)\)
+
+This has to hold for every dimension of the vectors \(v_1\), \(v_2\), \(v_3\),
+\(p_1\), \(p_2\) and \(p_3\).
+
+This system of equations is solvable since there are three free variables \(n_1,
+n_2\) and \(n_3\) and three independent equations.  However, there are a
+countably infinte number of solutions for this system of equations for \(n_1 = n_2\)
+and \(n_1 = n_3\), which are not a valid answer for the task description.
